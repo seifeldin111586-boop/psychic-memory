@@ -1,0 +1,158 @@
+/* ==========================================================================
+   1. GLOBAL LAYOUT & BASE STYLES
+   ========================================================================== */
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --success-color: #198754;
+  --warning-bg: #fff3cd;
+  --overdue-bg: #f8d7da;
+  --completed-bg: #e2e3e5;
+  --border-radius: 10px;
+}
+
+body {
+  background-color: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #212529;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Ensures the layout spans full height and keeps footer at bottom */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* ==========================================================================
+   2. NAVBAR & HEADER
+   ========================================================================== */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   3. FORM & INPUT STYLES
+   ========================================================================== */
+.card form, 
+.form-control, 
+.form-select {
+  border-radius: 8px;
+}
+
+.form-control:focus, 
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Real-time validation feedback border tweaks */
+.form-control.is-valid {
+  border-color: var(--success-color);
+}
+
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+/* ==========================================================================
+   4. TASK CARDS & GRID LAYOUT
+   ========================================================================== */
+.card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--border-radius);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+/* Hover elevation effect for task cards */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dynamic status styles */
+.card-overdue {
+  background-color: var(--overdue-bg) !important;
+  border-left: 5px solid #dc3545;
+}
+
+.card-today {
+  background-color: var(--warning-bg) !important;
+  border-left: 5px solid #ffc107;
+}
+
+.card-completed {
+  background-color: var(--completed-bg) !important;
+  opacity: 0.85;
+}
+
+/* Completed task text strike-through */
+.card-title.completed-text {
+  text-decoration: line-through;
+  color: var(--secondary-color);
+}
+
+/* ==========================================================================
+   5. BADGES & BUTTONS
+   ========================================================================== */
+.badge {
+  font-weight: 600;
+  padding: 0.45em 0.7em;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.3px;
+}
+
+.btn-sm {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0.375rem 0.75rem;
+}
+
+/* ==========================================================================
+   6. TOAST NOTIFICATIONS & ANIMATIONS
+   ========================================================================== */
+.alert.position-fixed {
+  z-index: 1055;
+  animation: slideDown 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   7. FOOTER STYLES
+   ========================================================================== */
+footer {
+  background-color: #ffffff;
+  border-top: 1px solid #dee2e6;
+  flex-shrink: 0;
+}
